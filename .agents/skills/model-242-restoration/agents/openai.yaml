@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model 242 Restoration"
+  short_description: "Trace and rebuild Ten-Tec Model 242 Remote VFO circuits"
+  default_prompt: "Use $model-242-restoration to compare the Model 242 KiCad schematic with the Ten-Tec manual and report wiring discrepancies."

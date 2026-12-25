@@ -1,0 +1,6 @@
+* Adapted from SW_Rotary_1x4.sub. Throws 1..3, common last. Share POS across wafers.
+.subckt SW_ROTARY_1X3 1 2 3 4 params: POS=1 RON=20m ROFF=1T
+RPOS1 4 1 R={(POS==1) ? RON : ROFF}
+RPOS2 4 2 R={(POS==2) ? RON : ROFF}
+RPOS3 4 3 R={(POS==3) ? RON : ROFF}
+.ends SW_ROTARY_1X3

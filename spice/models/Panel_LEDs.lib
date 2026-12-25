@@ -1,0 +1,4 @@
+* Generic proxies from uncategorized/Bordodynovs Electronics Lib/cmp/standard.dio
+* Removed LTspice metadata. Both colors have the same electrical model.
+.Model LED-5050RVC D(IS=1.46938e-014 N=2.75028 RS=1.92092 Cjo=1p BV=5.0 IBV=10u)
+.Model LED-5050YVC D(IS=1.46938e-014 N=2.75028 RS=1.92092 Cjo=1p BV=5.0 IBV=10u)

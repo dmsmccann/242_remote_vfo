@@ -1,0 +1,11 @@
+# Local Ten-Tec manual
+/literature/
+
+# KiCad backups and local editor state
+*-backups/
+*.kicad_prl
+~*.lck
+_autosave-*
+
+# Python cache
+__pycache__/

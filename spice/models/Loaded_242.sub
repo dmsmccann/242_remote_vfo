@@ -1,0 +1,11 @@
+* Alternate Butterworth-Van Dyke crystal parameterization.
+* FL in Hz at external load CL, lossless frequency conversion.
+* CL belongs to the external circuit and is NOT placed inside the device.
+* Example values only. Replace CM, C0, RM and CL with unit data.
+.subckt XTAL242 1 2 params: FL=10Meg CL=20p CM=15f C0=5p RM=30
+.param LM={(1+CM/(C0+CL))/((6.283185307179586*FL)**2*CM)}
+Rmot 1 x {RM}
+Lmot x y {LM}
+Cmot y 2 {CM}
+Csh 1 2 {C0}
+.ends XTAL242

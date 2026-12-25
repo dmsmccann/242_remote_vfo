@@ -1,0 +1,28 @@
+* Model 242, four ganged wafers. Throw order follows the drawing, common last per pole.
+* Static contacts adapted from the 540 SW_Rotary_1x4 model. No transition timing.
+.subckt SW80333_MODE 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 params: POS=1 RON=20m ROFF=1T
+R1 7 1 R={(POS==1) ? RON : ROFF}
+R2 7 2 R={(POS==2) ? RON : ROFF}
+R3 7 3 R={(POS==3) ? RON : ROFF}
+R4 7 4 R={(POS==4) ? RON : ROFF}
+R5 7 5 R={(POS==5) ? RON : ROFF}
+R6 7 6 R={(POS==6) ? RON : ROFF}
+R8 14 8 R={(POS==1) ? RON : ROFF}
+R9 14 9 R={(POS==2) ? RON : ROFF}
+R10 14 10 R={(POS==3) ? RON : ROFF}
+R11 14 11 R={(POS==4) ? RON : ROFF}
+R12 14 12 R={(POS==5) ? RON : ROFF}
+R13 14 13 R={(POS==6) ? RON : ROFF}
+R15 21 15 R={(POS==1) ? RON : ROFF}
+R16 21 16 R={(POS==2) ? RON : ROFF}
+R17 21 17 R={(POS==3) ? RON : ROFF}
+R18 21 18 R={(POS==4) ? RON : ROFF}
+R19 21 19 R={(POS==5) ? RON : ROFF}
+R20 21 20 R={(POS==6) ? RON : ROFF}
+R22 28 22 R={(POS==1) ? RON : ROFF}
+R23 28 23 R={(POS==2) ? RON : ROFF}
+R24 28 24 R={(POS==3) ? RON : ROFF}
+R25 28 25 R={(POS==4) ? RON : ROFF}
+R26 28 26 R={(POS==5) ? RON : ROFF}
+R27 28 27 R={(POS==6) ? RON : ROFF}
+.ends SW80333_MODE

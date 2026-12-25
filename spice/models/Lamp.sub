@@ -1,0 +1,16 @@
+* Adapted for ngspice from Helmut Sennewald's lamp0 (2003-12-14)
+* KiCad-Spice-Library/Models/uncategorized/Bordodynovs Electronics Lib/sub/Lamp.sub
+* See KiCad-Spice-Library-LICENSE.txt. Electrical terminals only.
+* Illustrative 6.3 V 50 mA lamp, 10:1 resistance ratio. Not a bulb identification.
+* UNOM^2/PNOM must exceed RCOLD. Temperatures in deg C, TAU in seconds.
+.SUBCKT PANEL242 1 2 PARAMS: UNOM=6.3 PNOM=0.315 RCOLD=12.6 TCOLD=25 TAU=50m TAMB=25
+.param TK={TCOLD+273.15} AMB={TAMB+273.15}
+.param HOT={TK*(UNOM*UNOM/(PNOM*RCOLD))**(1/1.2)}
+.param ALPHA={min(0.8,0.8*HOT/3300)} RTH={(HOT-TK)/(PNOM*(1-ALPHA))}
+* V(rise) is K above ambient. Heat input in watts, thermal capacitance in J/K.
+Vsense 1 a 0
+Bfil a 2 I=V(a,2)/(RCOLD*(max(0.1,(AMB+V(rise))/TK)**1.2))
+Bheat 0 rise I=V(a,2)*I(Vsense)*(1-min(0.8,ALPHA*((AMB+max(0,V(rise)))**4-AMB**4)/(HOT**4-TK**4)))
+Rloss rise 0 {RTH}
+Cthermal rise 0 {TAU/RTH}
+.ends PANEL242

@@ -1,0 +1,16 @@
+* Model 242, four ganged wafers. Throw order follows the drawing, common last per pole.
+* Static contacts adapted from the 540 SW_Rotary_1x4 model. No transition timing.
+.subckt SW80333_REMOTE 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 params: POS=1 RON=20m ROFF=1T
+R1 4 1 R={(POS==1) ? RON : ROFF}
+R2 4 2 R={(POS==2) ? RON : ROFF}
+R3 4 3 R={(POS==3) ? RON : ROFF}
+R5 8 5 R={(POS==1) ? RON : ROFF}
+R6 8 6 R={(POS==2) ? RON : ROFF}
+R7 8 7 R={(POS==3) ? RON : ROFF}
+R9 12 9 R={(POS==1) ? RON : ROFF}
+R10 12 10 R={(POS==2) ? RON : ROFF}
+R11 12 11 R={(POS==3) ? RON : ROFF}
+R13 16 13 R={(POS==1) ? RON : ROFF}
+R14 16 14 R={(POS==2) ? RON : ROFF}
+R15 16 15 R={(POS==3) ? RON : ROFF}
+.ends SW80333_REMOTE

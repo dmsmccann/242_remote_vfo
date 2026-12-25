@@ -1,0 +1,111 @@
+Model 242 library smoke test. Run from project root.
+.include spice/models/1N4154.lib
+.include spice/models/2N3866.lib
+.include spice/models/2N5486.lib
+.include spice/models/80289_vfo_magnetics.lib
+.include spice/models/80335_tapped.lib
+.include spice/models/DI_1N4739A.sub
+.include spice/models/MC1496P.sub
+.include spice/models/MPS3693.lib
+.include spice/models/MPS6512.lib
+.include spice/models/MPS6514.lib
+.include spice/models/MPSU01_fitted.lib
+.include spice/models/MV2201.lib
+.include spice/models/Panel_LEDs.lib
+.include spice/models/Potentiometer_Position.sub
+.include spice/models/SW_Rotary_1x3.sub
+.include spice/models/SW_Rotary_1x4.sub
+.include spice/models/SW_Rotary_1x6.sub
+.include spice/models/SW_Rotary_4x5.sub
+.include spice/models/XTAL.sub
+.include spice/models/Lamp.sub
+.include spice/models/Loaded_242.sub
+.include spice/models/SW80333_MODE.sub
+.include spice/models/SW80333_REMOTE.sub
+Vbulb bulb 0 6.3
+Xbulb bulb 0 PANEL242
+Xloaded in 0 XTAL242 FL=14.99Meg
+Xmode in 0 0 0 0 0 mode1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 SW80333_MODE POS=1
+Rmode mode1 0 1k
+Xremote in 0 0 rem1 0 0 0 0 0 0 0 0 0 0 0 0 SW80333_REMOTE POS=1
+Rremote rem1 0 1k
+Vcc cc 0 12
+Vin in 0 1 AC 1
+Rz cc z 330
+Xz 0 z DI_1N4739A
+J1 cc 0 js 2N5486
+Rj js 0 1k
+Xquartz in 0 XTAL FREQ=14.99Meg
+Xpot cc w 0 POT_POSITION
+Xmix 0 0 0 0 0 0 0 0 0 0 0 0 0 0 MC1496P
+Xbands 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 SW_ROTARY_4X5
+Xt 0 out in T80335_EST
+Rt out 0 1k
+Xv in 0 v 0 80289_T1
+Rv v 0 1k
+Q0 cc in e0 MPS3693
+Re0 e0 0 1k
+Q1 cc in e1 MPS6512
+Re1 e1 0 1k
+Q2 cc in e2 MPS6514
+Re2 e2 0 1k
+Q3 cc in e3 MPSU01_FITTED
+Re3 e3 0 1k
+Q4 cc in e4 2N3866
+Re4 e4 0 1k
+D0 d0 0 1N4154
+Rd0 cc d0 1k
+D1 d1 0 MV2201
+Rd1 cc d1 1k
+D2 d2 0 LED-5050RVC
+Rd2 cc d2 1k
+D3 d3 0 LED-5050YVC
+Rd3 cc d3 1k
+XL0 l0 0 80278_PTO_COILS
+Rl0 in l0 1k
+XL1 l1 0 80278_PTO_L1
+Rl1 in l1 1k
+XL2 l2 0 80278_PTO_L2
+Rl2 in l2 1k
+XL3 l3 0 80278_PTO_L3
+Rl3 in l3 1k
+XL4 l4 0 80277_L4
+Rl4 in l4 1k
+XL5 l5 0 80289_RFC_1MH
+Rl5 in l5 1k
+Xs31 in 0 0 s31 SW_ROTARY_1X3 POS=1
+Rs31 s31 0 1k
+Xs32 0 in 0 s32 SW_ROTARY_1X3 POS=2
+Rs32 s32 0 1k
+Xs33 0 0 in s33 SW_ROTARY_1X3 POS=3
+Rs33 s33 0 1k
+Xs41 in 0 0 0 s41 SW_ROTARY_1X4 POS=1
+Rs41 s41 0 1k
+Xs42 0 in 0 0 s42 SW_ROTARY_1X4 POS=2
+Rs42 s42 0 1k
+Xs43 0 0 in 0 s43 SW_ROTARY_1X4 POS=3
+Rs43 s43 0 1k
+Xs44 0 0 0 in s44 SW_ROTARY_1X4 POS=4
+Rs44 s44 0 1k
+Xs61 in 0 0 0 0 0 s61 SW_ROTARY_1X6 POS=1
+Rs61 s61 0 1k
+Xs62 0 in 0 0 0 0 s62 SW_ROTARY_1X6 POS=2
+Rs62 s62 0 1k
+Xs63 0 0 in 0 0 0 s63 SW_ROTARY_1X6 POS=3
+Rs63 s63 0 1k
+Xs64 0 0 0 in 0 0 s64 SW_ROTARY_1X6 POS=4
+Rs64 s64 0 1k
+Xs65 0 0 0 0 in 0 s65 SW_ROTARY_1X6 POS=5
+Rs65 s65 0 1k
+Xs66 0 0 0 0 0 in s66 SW_ROTARY_1X6 POS=6
+Rs66 s66 0 1k
+.control
+op
+print i(vbulb) v(mode1) v(rem1)
+print v(z) v(d2) v(d3)
+print v(s31) v(s32) v(s33) v(s41) v(s42) v(s43) v(s44) v(s61) v(s62) v(s63) v(s64) v(s65) v(s66)
+ac lin 3 5Meg 15Meg
+print vm(out)
+quit
+.endc
+.end
