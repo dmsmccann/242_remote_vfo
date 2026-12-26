@@ -7909,7 +7909,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "60e92992-68ba-4ee1-a8a2-1774f8f8c9bb")
-		(property "Sheetname" "80335"
+		(property "Sheetname" "80335 Control"
 			(at 130.81 107.95 0)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -8106,7 +8106,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "834ca761-a1dd-4907-ae10-7c623ace661f")
-		(property "Sheetname" "80333"
+		(property "Sheetname" "80333 Switch"
 			(at 247.65 100.33 0)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -8333,7 +8333,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "af83d77d-17d1-4ddb-b761-fdc755c8e141")
-		(property "Sheetname" "80277"
+		(property "Sheetname" "80277 VFO"
 			(at 120.65 38.1 0)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -8450,7 +8450,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "fcf2c6ae-31c5-44b0-b658-cc6b78752067")
-		(property "Sheetname" "80334"
+		(property "Sheetname" "80334 10 Mtr Assy"
 			(at 186.69 21.59 0)
 			(show_name no)
 			(do_not_autoplace yes)
